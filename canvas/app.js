@@ -77,8 +77,6 @@ const TRACK_EXTRAS = [
     seed: ['Kunden zahlen RC für Services (Typ 1, 3, 4)', 'RC vergütet Etablierte Partner pro Fall (Typ 2)', 'Kunden-Umsatz finanziert Partner-Vergütung'] },
   { id: 'pfad', name: 'Entwicklungspfad', hint: 'Wie wird ein Kunde langfristig zum Partner?',
     seed: ['Einsteiger (Basic/Growth) → RC-Support → Partner Standort → Partner Etabliert', 'Schwelle noch zu definieren (X Fälle/Monat + Y Qualitätsscore)', 'Typ 3 kann dauerhaft beide Tracks nutzen (dual, unabhängig)'] },
-  { id: 'personas', name: 'Personas → Tracks', hint: 'Welche Persona passt zu welchem Track und Tier?',
-    seed: ['Typ 1 (Einsteiger) → Kunden Basic / Growth / Franchise', 'Typ 2 (Etablierter) → Partner Etabliert', 'Typ 3 (Auffüller) → Kunden Growth/Enterprise + Partner Standort (dual)', 'Typ 4 (Qualität ausbaufähig) → Kunden Basic'] },
 ];
 
 /* ================= Speicher (lokal oder live) ================= */
