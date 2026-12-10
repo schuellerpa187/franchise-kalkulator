@@ -395,8 +395,75 @@
   .ang-sig-line { border-bottom: 1.5px solid #9ca3af; padding-bottom: 2rem; margin-bottom: 0.35rem; }
   .ang-sig-label { font-size: 0.72rem; color: #6b7280; }
 
+  /* ── Angebot Overlay ───────────────────────────────────── */
+  #ang-overlay {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: rgba(15,23,42,0.6); overflow-y: auto; padding: 1.5rem 1rem;
+  }
+  #ang-overlay.open { display: block; }
+  #ang-wrap {
+    background: white; max-width: 800px; margin: 0 auto;
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  }
+  #ang-toolbar {
+    background: #1e3a8a; padding: 0.7rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  #ang-toolbar span { color: white; font-size: 0.85rem; font-weight: 600; }
+  #ang-toolbar div { display: flex; gap: 0.5rem; }
+  .ang-print-btn {
+    padding: 0.38rem 1rem; background: #f59e0b; border: none;
+    border-radius: 6px; font-size: 0.82rem; font-weight: 700;
+    color: #1a1a2e; cursor: pointer;
+  }
+  .ang-close-btn {
+    padding: 0.38rem 0.75rem; background: rgba(255,255,255,0.15);
+    border: none; border-radius: 6px; font-size: 0.82rem;
+    font-weight: 600; color: white; cursor: pointer;
+  }
+  #ang-body {
+    padding: 2.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #1a1a2e; font-size: 11pt; line-height: 1.6;
+  }
+  /* Angebot content */
+  .ah { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:1.1rem; border-bottom:3px solid #1e3a8a; margin-bottom:1.75rem; }
+  .ah img { height:48px; width:auto; }
+  .am { text-align:right; font-size:0.8rem; color:#6b7280; line-height:1.6; }
+  .at { margin-bottom:1.5rem; }
+  .at-lbl { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:#9ca3af; margin-bottom:0.2rem; }
+  .at-name { font-size:1.05rem; font-weight:600; }
+  .at-line { font-size:0.88rem; color:#374151; }
+  .a-h1 { font-size:1.2rem; font-weight:700; margin-bottom:0.15rem; }
+  .a-sub { font-size:0.85rem; color:#6b7280; margin-bottom:1.75rem; }
+  .a-h2 { font-size:0.8rem; font-weight:700; color:#1e3a8a; text-transform:uppercase; letter-spacing:0.05em; margin:1.5rem 0 0.65rem; padding-bottom:0.3rem; border-bottom:1px solid #e5e7eb; }
+  .a-tbl { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  .a-tbl th { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; color:#6b7280; padding:0.4rem 0.65rem; text-align:left; background:#f9fafb; border-bottom:2px solid #e5e7eb; }
+  .a-tbl th:last-child, .a-tbl td:last-child { text-align:right; }
+  .a-tbl td { padding:0.5rem 0.65rem; border-bottom:1px solid #f3f4f6; }
+  .a-tbl td:last-child { font-weight:600; }
+  .a-tbl tr.hl td { background:#eff6ff; }
+  .a-tbl tr.tot td { font-weight:700; border-top:2px solid #e5e7eb; border-bottom:none; }
+  .ain { color:#059669; } .aco { color:#dc2626; } .apo { color:#059669; } .ane { color:#dc2626; }
+  .a-kpis { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.65rem; }
+  .a-kpi { background:#f9fafb; border:1px solid #e5e7eb; border-radius:7px; padding:0.65rem 0.85rem; }
+  .a-kpi.bl { background:#eff6ff; border-color:#bfdbfe; }
+  .a-kpi-lbl { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.05em; color:#9ca3af; margin-bottom:0.15rem; }
+  .a-kpi-val { font-size:1.1rem; font-weight:700; }
+  .a-kpi.bl .a-kpi-val { color:#1d4ed8; }
+  .a-kpi-dlt { font-size:0.72rem; font-weight:600; margin-top:0.1rem; }
+  .a-agb { margin-top:1.75rem; padding:0.85rem 1rem; background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px; font-size:0.82rem; color:#374151; line-height:1.6; }
+  .a-sigs { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; margin-top:2.25rem; padding-top:1.25rem; border-top:1px solid #e5e7eb; }
+  .a-sig-line { border-bottom:1.5px solid #9ca3af; padding-bottom:2rem; margin-bottom:0.35rem; }
+  .a-sig-lbl { font-size:0.72rem; color:#6b7280; }
+
   @media print {
-    body { background: white; }
+    body > *:not(#ang-overlay) { display: none !important; }
+    #ang-overlay { display: block !important; position: static; padding: 0; background: none; overflow: visible; }
+    #ang-toolbar { display: none !important; }
+    #ang-wrap { box-shadow: none; border-radius: 0; }
+    #ang-body { padding: 1.5cm 2cm; }
     header, .summary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
@@ -826,6 +893,20 @@
     <table class="compare-table" id="compare-table"></table>
   </div>
 
+</div>
+
+<!-- Angebot Overlay -->
+<div id="ang-overlay" onclick="closeAngebot(event)">
+  <div id="ang-wrap" onclick="event.stopPropagation()">
+    <div id="ang-toolbar">
+      <span>📄 Franchise-Angebot</span>
+      <div>
+        <button class="ang-print-btn" onclick="window.print()">Als PDF speichern</button>
+        <button class="ang-close-btn" onclick="closeAngebot()">✕ Schließen</button>
+      </div>
+    </div>
+    <div id="ang-body"></div>
+  </div>
 </div>
 
 <!-- RC PEEK (presentation mode) -->
@@ -1294,185 +1375,113 @@
     calc();
   }
 
-  // ── PDF Angebot ───────────────────────────────────────────────────────────
+  function closeAngebot(e) {
+    if (e && e.target !== document.getElementById('ang-overlay')) return;
+    document.getElementById('ang-overlay').classList.remove('open');
+  }
+
   function generateAngebot() {
-    const s = { ...scenarios[active], ...readInputs() };
-    const r = computeScenario(s);
-    const heute = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
-    const empfaenger  = s.gutachter        || '[Name des Sachverständigen]';
-    const firma       = s.gutachterFirma   || '';
-    const strasse     = s.gutachterStrasse || '';
-    const ort         = s.gutachterOrt     || '';
-    const gb = s.grundgebuehr ?? 500;
+    const s = scenarios[active];
+    const c = computeScenario(s);
+    const today = new Date().toLocaleDateString('de-DE', {day:'2-digit', month:'long', year:'numeric'});
+    const angebotNr = 'RC-' + Date.now().toString(36).toUpperCase().slice(-6);
 
-    const fmtPdf = n => {
-      const abs = Math.abs(Math.round(n));
-      return (n < 0 ? '− ' : '') + abs.toLocaleString('de-DE') + ' €';
-    };
-    const delta = n => (n >= 0 ? '+ ' : '− ') + Math.abs(Math.round(n)).toLocaleString('de-DE') + ' €';
+    const name = (s.gutachter || '').trim() || '(Name nicht angegeben)';
+    const firma = (s.gutachterFirma || '').trim();
+    const strasse = (s.gutachterStrasse || '').trim();
+    const ort = (s.gutachterOrt || '').trim();
 
-    const html = `<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<title>Franchise-Angebot – ${empfaenger}</title>
-<style>
-  @page { margin: 2.5cm 2cm; size: A4; }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1a1a2e; font-size: 11pt; line-height: 1.6; background: white; }
+    const adresszeilen = [firma, name, strasse, ort].filter(Boolean);
 
-  .doc-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 1.25rem; border-bottom: 3px solid #1e3a8a; margin-bottom: 2rem; }
-  .logo img { height: 48px; width: auto; }
-  .doc-meta { text-align: right; font-size: 0.82rem; color: #6b7280; line-height: 1.5; }
+    const svNet = c.svf_in - c.svf_out;
+    const rcNet = c.rcf_in - c.rcf_out;
 
-  .to-block { margin-bottom: 1.75rem; }
-  .to-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9ca3af; margin-bottom: 0.2rem; }
-  .to-name { font-size: 1.1rem; font-weight: 600; color: #1a1a2e; }
-  .to-line { font-size: 0.9rem; color: #374151; margin-top: 0.1rem; }
+    document.getElementById('ang-body').innerHTML = `
+      <div class="ah">
+        <img src="${LOGO_SRC}" alt="Repaircheck">
+        <div class="am">
+          <strong>Repaircheck GmbH</strong><br>
+          Südliche Waldstraße 2a · 76135 Karlsruhe<br>
+          info@repaircheck.de · +49 7243 3549140<br><br>
+          Angebot Nr.: <strong>${angebotNr}</strong><br>
+          Datum: ${today}
+        </div>
+      </div>
 
-  h1 { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.2rem; }
-  .subtitle { font-size: 0.88rem; color: #6b7280; margin-bottom: 2rem; }
-  h2 { font-size: 0.92rem; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e5e7eb; }
+      <div class="at">
+        <div class="at-lbl">Angebot für</div>
+        ${adresszeilen.map((z, i) => `<div class="${i===0&&firma ? 'at-name' : i===(firma?1:0) ? 'at-name' : 'at-line'}">${z}</div>`).join('')}
+      </div>
 
-  .section { margin-bottom: 1.75rem; }
+      <div class="a-h1">Franchise-Partnervertrag – Konditionen</div>
+      <div class="a-sub">Individuell kalkuliertes Angebot auf Basis Ihrer Parameter</div>
 
-  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; padding: 0.45rem 0.75rem; text-align: left; background: #f9fafb; border-bottom: 2px solid #e5e7eb; }
-  table th:last-child { text-align: right; }
-  table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #f3f4f6; }
-  table td:last-child { font-weight: 600; text-align: right; }
-  table tr.hl td { background: #eff6ff; }
-  table tr.total td { font-weight: 700; border-top: 2px solid #e5e7eb; border-bottom: none; font-size: 1rem; }
-  table tr.total td.pos { color: #059669; }
-  table tr.total td.neg { color: #dc2626; }
-  .income { color: #059669; }
-  .cost { color: #dc2626; }
+      <div class="a-h2">Modellparameter</div>
+      <table class="a-tbl">
+        <thead><tr><th>Parameter</th><th>Wert</th></tr></thead>
+        <tbody>
+          <tr><td>Einsätze / Monat</td><td>${s.ef}</td></tr>
+          <tr><td>Ø Auftragswert (Netto)</td><td>${fmt(s.au)}</td></tr>
+          <tr><td>Ø Eigenkosten / Auftrag</td><td>${s.ek_mode === 'fixed' ? fmt(s.ek) : s.ek + '%'}</td></tr>
+          <tr><td>Bonusschwelle</td><td>${s.bo} Einsätze/Monat</td></tr>
+          <tr><td>RC-Honorar (Standard)</td><td>${s.rch}%</td></tr>
+          <tr><td>RC-Honorar (Franchise)</td><td>${s.rcf}%</td></tr>
+          <tr><td>Rechnungssplit SV/RC (Anwalt)</td><td>${s.anwProv > 0 ? s.anwAnteil + '% / ' + (100-s.anwAnteil) + '%' : '—'}</td></tr>
+          <tr class="hl"><td><strong>Grundgebühr / Monat</strong></td><td><strong>${fmt(s.grundgebuehr ?? 500)}</strong></td></tr>
+        </tbody>
+      </table>
 
-  .kpi-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
-  .kpi { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 7px; padding: 0.75rem 1rem; }
-  .kpi.blue { background: #eff6ff; border-color: #bfdbfe; }
-  .kpi-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; margin-bottom: 0.2rem; }
-  .kpi-value { font-size: 1.2rem; font-weight: 700; }
-  .kpi.blue .kpi-value { color: #1d4ed8; }
-  .kpi-delta { font-size: 0.75rem; font-weight: 600; margin-top: 0.1rem; }
-  .pos { color: #059669; }
-  .neg { color: #dc2626; }
+      <div class="a-h2">Einnahmen & Kosten – Sachverständiger (Franchise)</div>
+      <table class="a-tbl">
+        <thead><tr><th>Position</th><th>Betrag/Monat</th></tr></thead>
+        <tbody>
+          <tr><td>Honorareinnahmen (eigene Fälle)</td><td class="ain">${fmt(c.svf_in1)}</td></tr>
+          ${c.svf_in3 ? `<tr><td>Anwalts-Provision (SV-Anteil)</td><td class="ain">${fmt(c.svf_in3)}</td></tr>` : ''}
+          ${c.svf_in2 ? `<tr><td>Einnahmen RC-Fälle</td><td class="ain">${fmt(c.svf_in2)}</td></tr>` : ''}
+          <tr><td>RC-Franchise-Honorar (${s.rcf}%)</td><td class="aco">−${fmt(c.svf_out1)}</td></tr>
+          <tr><td>Eigenkosten (Betrieb, Admin etc.)</td><td class="aco">−${fmt(c.svf_out2)}</td></tr>
+          <tr class="hl"><td>Grundgebühr (monatlich)</td><td class="aco">−${fmt(c.svf_out3)}</td></tr>
+          <tr class="tot"><td><strong>Nettoverdienst SV / Monat</strong></td><td class="${svNet >= 0 ? 'apo' : 'ane'}">${fmt(svNet)}</td></tr>
+        </tbody>
+      </table>
 
-  .agb-box { margin-top: 2rem; padding: 0.9rem 1.1rem; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 0.85rem; color: #374151; line-height: 1.6; }
+      <div class="a-h2">Leistungsübersicht</div>
+      <div class="a-kpis">
+        <div class="a-kpi bl">
+          <div class="a-kpi-lbl">Netto SV / Monat</div>
+          <div class="a-kpi-val">${fmt(svNet)}</div>
+        </div>
+        <div class="a-kpi bl">
+          <div class="a-kpi-lbl">Netto SV / Jahr</div>
+          <div class="a-kpi-val">${fmt(svNet * 12)}</div>
+        </div>
+        <div class="a-kpi">
+          <div class="a-kpi-lbl">Grundgebühr / Jahr</div>
+          <div class="a-kpi-val">${fmt((s.grundgebuehr ?? 500) * 12)}</div>
+        </div>
+      </div>
 
-  .signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; }
-  .sig-line { border-bottom: 1.5px solid #9ca3af; padding-bottom: 2.5rem; margin-bottom: 0.4rem; }
-  .sig-label { font-size: 0.75rem; color: #6b7280; }
+      <div class="a-agb">
+        <strong>Rechtliche Hinweise:</strong> Es gelten unsere Allgemeinen Geschäftsbedingungen (AGB) sowie der
+        <em>Sachverständigen Poolvertrag</em> in der jeweils aktuellen Fassung. Die vorstehenden Konditionen sind
+        verbindlich vorbehaltlich der Unterzeichnung des Franchise-Partnervertrags. Änderungen und Irrtümer vorbehalten.
+        Dieses Angebot ist 30 Tage ab Ausstellungsdatum gültig.
+      </div>
 
-  .print-btn { position: fixed; bottom: 1.5rem; right: 1.5rem; padding: 0.6rem 1.2rem; background: #1e3a8a; color: white; border: none; border-radius: 7px; font-size: 0.88rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
-  @media print { .print-btn { display: none; } }
-</style>
-</head>
-<body>
+      <div class="a-sigs">
+        <div>
+          <div class="a-sig-line"></div>
+          <div class="a-sig-lbl">Ort, Datum · Unterschrift Sachverständige/r</div>
+          <div style="margin-top:0.4rem;font-size:0.82rem;color:#374151">${name}</div>
+        </div>
+        <div>
+          <div class="a-sig-line"></div>
+          <div class="a-sig-lbl">Ort, Datum · Unterschrift Repaircheck GmbH</div>
+        </div>
+      </div>
+    `;
 
-<button class="print-btn" onclick="window.print()">Als PDF speichern</button>
-
-<div class="doc-header">
-  <div class="logo"><img src="${LOGO_SRC}" alt="Repaircheck"></div>
-  <div class="doc-meta">
-    <div><strong>Franchise-Partnervertrag · Angebot</strong></div>
-    <div>${heute}</div>
-    <div style="color:#9ca3af">Vertraulich – nur für den Empfänger bestimmt</div>
-  </div>
-</div>
-
-<div class="to-block">
-  <div class="to-label">Angebot für</div>
-  <div class="to-name">${empfaenger}</div>
-  ${firma   ? `<div class="to-line">${firma}</div>`   : ''}
-  ${strasse ? `<div class="to-line">${strasse}</div>` : ''}
-  ${ort     ? `<div class="to-line">${ort}</div>`     : ''}
-</div>
-
-<h1>Franchise-Partnerschaft – Konditionen</h1>
-<div class="subtitle">Individuelle Vereinbarung · Szenario „${s.name}"</div>
-
-<div class="section">
-  <h2>Vereinbarte Konditionen</h2>
-  <table>
-    <thead><tr><th>Position</th><th>Konditionen</th></tr></thead>
-    <tbody>
-      <tr class="hl"><td><strong>Monatliche Grundgebühr</strong></td><td>${gb.toLocaleString('de-DE')}&thinsp;€&thinsp;/&thinsp;Monat</td></tr>
-      <tr class="hl"><td><strong>Revenue Share auf Eigenfälle</strong></td><td>${s.rs}&thinsp;%</td></tr>
-      <tr><td>Vergütung RC-Fälle</td><td>250&thinsp;€ je Fall</td></tr>
-      <tr><td>Backoffice-Übernahme durch Repaircheck</td><td>${s.bo}&thinsp;% der Betriebskosten</td></tr>
-      <tr><td>Kalkulierte RC-Fälle / Monat</td><td>${s.rcf} Fälle</td></tr>
-      <tr><td>Gutachtenwert (RC-Brutto) je Fall</td><td>${(s.rcw||450).toLocaleString('de-DE')}&thinsp;€</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="section">
-  <h2>Kalkulationsübersicht (Sachverständiger)</h2>
-  <div class="kpi-row">
-    <div class="kpi">
-      <div class="kpi-label">Standard-Netto&thinsp;/&thinsp;Monat</div>
-      <div class="kpi-value">${fmtPdf(r.svh_net)}</div>
-      <div class="kpi-delta" style="color:#9ca3af">ohne Franchise</div>
-    </div>
-    <div class="kpi blue">
-      <div class="kpi-label">Franchise-Netto&thinsp;/&thinsp;Monat</div>
-      <div class="kpi-value">${fmtPdf(r.svf_net)}</div>
-      <div class="kpi-delta ${r.sv_delta >= 0 ? 'pos' : 'neg'}">${delta(r.sv_delta)}&thinsp;ggü. Standard</div>
-    </div>
-    <div class="kpi blue">
-      <div class="kpi-label">Jahres-Upside</div>
-      <div class="kpi-value ${r.sv_delta >= 0 ? 'pos' : 'neg'}">${fmtPdf(r.sv_delta * 12)}</div>
-      <div class="kpi-delta" style="color:#9ca3af">pro Jahr</div>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <h2>Einnahmen &amp; Kosten im Franchise-Modell</h2>
-  <table>
-    <thead><tr><th>Position</th><th>Betrag&thinsp;/&thinsp;Monat</th></tr></thead>
-    <tbody>
-      <tr><td class="income">+ Eigenfälle (${s.ef}&thinsp;×&thinsp;${s.au.toLocaleString('de-DE')}&thinsp;€)</td><td>${fmtPdf(r.svf_in1)}</td></tr>
-      <tr><td class="income">+ RC-Fälle (${s.rcf}&thinsp;×&thinsp;250&thinsp;€)</td><td>${fmtPdf(r.svf_in2)}</td></tr>
-      ${r.svf_in3 > 0 ? `<tr><td class="income">+ Anwaltsvermittlung</td><td>${fmtPdf(r.svf_in3)}</td></tr>` : ''}
-      <tr><td class="cost">− Revenue Share (${s.rs}% auf Eigenfälle)</td><td>${fmtPdf(r.svf_out1)}</td></tr>
-      <tr><td class="cost">− Betriebskosten (nach Backoffice-Einsparung)</td><td>${fmtPdf(r.svf_out2)}</td></tr>
-      <tr><td class="cost">− Grundgebühr</td><td>${fmtPdf(r.svf_out3)}</td></tr>
-      <tr class="total"><td>Netto&thinsp;/&thinsp;Monat</td><td class="${r.svf_net >= 0 ? 'pos' : 'neg'}">${fmtPdf(r.svf_net)}</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="agb-box">
-  <strong>Es gelten unsere Allgemeinen Geschäftsbedingungen (AGB)</strong> sowie der
-  <strong>Sachverständige Poolvertrag</strong> in der jeweils gültigen Fassung.
-  Die vollständigen Vertragsdokumente werden mit der Vertragsunterzeichnung übergeben.
-  Repaircheck GmbH, Ettlingen.
-</div>
-
-<div class="signatures">
-  <div>
-    <div class="sig-line"></div>
-    <div class="sig-label">Ort, Datum &nbsp;·&nbsp; ${empfaenger}</div>
-  </div>
-  <div>
-    <div class="sig-line"></div>
-    <div class="sig-label">Ort, Datum &nbsp;·&nbsp; Repaircheck GmbH</div>
-  </div>
-</div>
-
-</body>
-</html>`;
-
-    const blob = new Blob([html], { type: 'text/html; charset=utf-8' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href = url; a.target = '_blank';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    document.getElementById('ang-overlay').classList.add('open');
   }
 
   document.getElementById('rc-logo-header').src = LOGO_SRC;
