@@ -155,13 +155,26 @@
   .field:last-child { margin-bottom: 0; }
   .field label { display: block; font-size: 0.8rem; color: #6b7280; margin-bottom: 0.35rem; }
   .field-row { display: flex; align-items: center; gap: 0.5rem; }
-  input[type="number"] {
+  input[type="number"], input[type="text"] {
     width: 100%; padding: 0.5rem 0.75rem;
     border: 1.5px solid #e5e7eb; border-radius: 7px;
     font-size: 0.95rem; font-weight: 500; color: #1a1a2e;
     outline: none; transition: border-color 0.15s;
   }
-  input[type="number"]:focus { border-color: #2563eb; }
+  input[type="number"]:focus, input[type="text"]:focus { border-color: #2563eb; }
+
+  .angebot-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1.5px solid #f59e0b;
+    border-radius: 7px;
+    background: #f59e0b;
+    color: #1a1a2e;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .angebot-btn:hover { background: #fbbf24; border-color: #fbbf24; }
   .suffix { font-size: 0.85rem; color: #9ca3af; white-space: nowrap; }
   .seg-group { display: flex; gap: 4px; }
   .seg-btn {
@@ -232,6 +245,8 @@
   .bar-rc-in2 { background: #93c5fd; }
   .bar-in3 { background: #8b5cf6; }
   .bar-rc-in3 { background: #c4b5fd; }
+  .bar-out3 { background: #fecdd3; }
+  .bar-rc-in4 { background: #67e8f9; }
   .flow-amount { font-size: 0.75rem; font-weight: 600; min-width: 60px; text-align: right; }
   .flow-amount.red { color: #dc2626; }
   .flow-amount.green { color: #059669; }
@@ -304,6 +319,82 @@
   .compare-table tr.active-row td:first-child { color: #1d4ed8; }
   .compare-table .delta-cell { font-size: 0.75rem; }
 
+  /* ── Angebot Modal ─────────────────────────────────────────────────────── */
+  .angebot-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 2rem 1rem;
+  }
+  .angebot-overlay.open { display: block; }
+  .angebot-modal {
+    background: white;
+    max-width: 760px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .angebot-toolbar {
+    background: #1e3a8a;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .angebot-toolbar-title { color: white; font-size: 0.85rem; font-weight: 600; }
+  .angebot-print-btn {
+    padding: 0.4rem 1rem;
+    background: #f59e0b; border: none; border-radius: 6px;
+    font-size: 0.82rem; font-weight: 700; color: #1a1a2e;
+    cursor: pointer;
+  }
+  .angebot-close-btn {
+    padding: 0.4rem 0.75rem;
+    background: rgba(255,255,255,0.15); border: none; border-radius: 6px;
+    font-size: 0.82rem; font-weight: 600; color: white;
+    cursor: pointer;
+  }
+  .angebot-body { padding: 2.5rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1a1a2e; font-size: 11pt; line-height: 1.6; }
+
+  /* Angebot content styles */
+  .ang-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 1.1rem; border-bottom: 3px solid #1e3a8a; margin-bottom: 1.75rem; }
+  .ang-logo { font-size: 1.3rem; font-weight: 700; color: #1e3a8a; letter-spacing: -0.02em; }
+  .ang-logo span { color: #f59e0b; }
+  .ang-meta { text-align: right; font-size: 0.8rem; color: #6b7280; line-height: 1.6; }
+  .ang-to { margin-bottom: 1.5rem; }
+  .ang-to-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9ca3af; margin-bottom: 0.2rem; }
+  .ang-to-name { font-size: 1.05rem; font-weight: 600; }
+  .ang-to-line { font-size: 0.88rem; color: #374151; }
+  .ang-h1 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.15rem; }
+  .ang-subtitle { font-size: 0.85rem; color: #6b7280; margin-bottom: 1.75rem; }
+  .ang-h2 { font-size: 0.82rem; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.05em; margin: 1.5rem 0 0.65rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e5e7eb; }
+  .ang-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .ang-table th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; padding: 0.4rem 0.65rem; text-align: left; background: #f9fafb; border-bottom: 2px solid #e5e7eb; }
+  .ang-table th:last-child { text-align: right; }
+  .ang-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid #f3f4f6; }
+  .ang-table td:last-child { font-weight: 600; text-align: right; }
+  .ang-table .hl td { background: #eff6ff; }
+  .ang-table .total td { font-weight: 700; border-top: 2px solid #e5e7eb; border-bottom: none; }
+  .ang-income { color: #059669; }
+  .ang-cost   { color: #dc2626; }
+  .ang-pos    { color: #059669; }
+  .ang-neg    { color: #dc2626; }
+  .ang-kpis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.65rem; margin-top: 0.65rem; }
+  .ang-kpi { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 7px; padding: 0.65rem 0.85rem; }
+  .ang-kpi.blue { background: #eff6ff; border-color: #bfdbfe; }
+  .ang-kpi-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; margin-bottom: 0.15rem; }
+  .ang-kpi-value { font-size: 1.1rem; font-weight: 700; }
+  .ang-kpi.blue .ang-kpi-value { color: #1d4ed8; }
+  .ang-kpi-delta { font-size: 0.72rem; font-weight: 600; margin-top: 0.1rem; }
+  .ang-agb { margin-top: 1.75rem; padding: 0.85rem 1rem; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 0.82rem; color: #374151; line-height: 1.6; }
+  .ang-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid #e5e7eb; }
+  .ang-sig-line { border-bottom: 1.5px solid #9ca3af; padding-bottom: 2rem; margin-bottom: 0.35rem; }
+  .ang-sig-label { font-size: 0.72rem; color: #6b7280; }
+
   @media print {
     body { background: white; }
     header, .summary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -316,6 +407,7 @@
 <header>
   <h1>Repaircheck — Franchise-Partner-Kalkulator</h1>
   <div class="header-actions">
+    <button class="angebot-btn" onclick="generateAngebot()">📄 Angebot erstellen</button>
     <button class="pres-btn" id="pres-toggle" onclick="togglePresentation()">👁 Präsentationsmodus</button>
     <span class="header-badge">Nur für internen Gebrauch</span>
   </div>
@@ -333,6 +425,26 @@
 
     <div class="card">
       <div class="card-title">Sachverständiger (SV)</div>
+
+      <div class="field">
+        <label>Name</label>
+        <input type="text" id="gutachter" placeholder="z.B. Max Mustermann" oninput="calc()">
+      </div>
+
+      <div class="field">
+        <label>Firma <span style="font-weight:400;color:#9ca3af">(optional)</span></label>
+        <input type="text" id="gutachterFirma" placeholder="z.B. Mustermann Sachverständigenbüro" oninput="calc()">
+      </div>
+
+      <div class="field">
+        <label>Straße &amp; Hausnummer</label>
+        <input type="text" id="gutachterStrasse" placeholder="z.B. Musterstraße 12" oninput="calc()">
+      </div>
+
+      <div class="field">
+        <label>PLZ &amp; Ort</label>
+        <input type="text" id="gutachterOrt" placeholder="z.B. 76137 Karlsruhe" oninput="calc()">
+      </div>
 
       <div class="field">
         <label>Eigenfälle / Monat</label>
@@ -397,6 +509,15 @@
 
     <div class="card">
       <div class="card-title">Franchise-Angebot</div>
+
+      <div class="field">
+        <label>Monatliche Grundgebühr</label>
+        <div class="field-row">
+          <input type="number" id="gb" value="500" min="0" step="50" oninput="calc()">
+          <span class="suffix">€ / Mon.</span>
+        </div>
+        <div class="hint">Feste Plattformgebühr ab Franchise-Eintritt</div>
+      </div>
 
       <div class="field">
         <label>Revenue Share auf Eigenfälle</label>
@@ -589,6 +710,11 @@
               <div class="flow-bar-track"><div class="flow-bar bar-out2" id="b_svf4"></div></div>
               <span class="flow-amount red" id="a_svf4">—</span>
             </div>
+            <div class="flow-item">
+              <span class="flow-name">Grundgebühr</span>
+              <div class="flow-bar-track"><div class="flow-bar bar-out3" id="b_svf5"></div></div>
+              <span class="flow-amount red" id="a_svf5">—</span>
+            </div>
             <div class="flow-subtotal"><span>Gesamt aus</span><span id="svf_out">—</span></div>
           </div>
           <div class="net-row">
@@ -621,6 +747,11 @@
               <span class="flow-name">Kanzlei-Provision</span>
               <div class="flow-bar-track"><div class="flow-bar bar-rc-in3" id="b_rcf_anw"></div></div>
               <span class="flow-amount green" id="a_rcf_anw">—</span>
+            </div>
+            <div class="flow-item">
+              <span class="flow-name">Grundgebühr</span>
+              <div class="flow-bar-track"><div class="flow-bar bar-rc-in4" id="b_rcf4"></div></div>
+              <span class="flow-amount green" id="a_rcf4">—</span>
             </div>
             <div class="flow-subtotal"><span>Gesamt ein</span><span id="rcf_in">—</span></div>
           </div>
@@ -706,7 +837,7 @@
 </div>
 
 <script>
-  const DEFAULT = { ef:10, au:1200, ek:1500, ek_mode:'fixed', bo:100, rch:6, rcw:450, rcf:12, rs:20, anwProv:175, anwAnteil:80, anwRcSplit:50 };
+  const DEFAULT = { ef:10, au:1200, ek:1500, ek_mode:'fixed', bo:100, rch:6, rcw:450, rcf:12, rs:20, anwProv:175, anwAnteil:80, anwRcSplit:50, grundgebuehr:500, gutachter:'', gutachterFirma:'', gutachterStrasse:'', gutachterOrt:'' };
 
   let scenarios = [{ name: 'Szenario 1', ...DEFAULT }];
   let active = 0;
@@ -752,18 +883,23 @@
   // ── Scenario state ────────────────────────────────────────────────────────
   function readInputs() {
     return {
-      ef:       Math.max(0, +document.getElementById('ef').value  || 0),
-      au:       Math.max(0, +document.getElementById('au').value  || 0),
-      ek:       Math.max(0, +document.getElementById('ek').value  || 0),
-      ek_mode:  scenarios[active].ek_mode || 'fixed',
-      bo:       Math.min(100, Math.max(0, +document.getElementById('bo').value || 0)),
-      rch:      Math.max(0, +document.getElementById('rch').value || 0),
-      rcw:      Math.max(0, +document.getElementById('rcw').value || 0),
-      rcf:      Math.max(0, +document.getElementById('rcf').value || 0),
-      rs:       scenarios[active].rs,
-      anwProv:    Math.max(0, +document.getElementById('anwProv').value   || 175),
-      anwAnteil:  Math.min(100, Math.max(0, +document.getElementById('anwAnteil').value || 80)),
-      anwRcSplit: scenarios[active].anwRcSplit ?? 50,
+      ef:           Math.max(0, +document.getElementById('ef').value  || 0),
+      au:           Math.max(0, +document.getElementById('au').value  || 0),
+      ek:           Math.max(0, +document.getElementById('ek').value  || 0),
+      ek_mode:      scenarios[active].ek_mode || 'fixed',
+      bo:           Math.min(100, Math.max(0, +document.getElementById('bo').value || 0)),
+      rch:          Math.max(0, +document.getElementById('rch').value || 0),
+      rcw:          Math.max(0, +document.getElementById('rcw').value || 0),
+      rcf:          Math.max(0, +document.getElementById('rcf').value || 0),
+      rs:           scenarios[active].rs,
+      anwProv:      Math.max(0, +document.getElementById('anwProv').value   || 175),
+      anwAnteil:    Math.min(100, Math.max(0, +document.getElementById('anwAnteil').value || 80)),
+      anwRcSplit:   scenarios[active].anwRcSplit ?? 50,
+      grundgebuehr:    Math.max(0, +document.getElementById('gb').value || 0),
+      gutachter:       document.getElementById('gutachter').value.trim(),
+      gutachterFirma:  document.getElementById('gutachterFirma').value.trim(),
+      gutachterStrasse:document.getElementById('gutachterStrasse').value.trim(),
+      gutachterOrt:    document.getElementById('gutachterOrt').value.trim(),
     };
   }
 
@@ -782,8 +918,13 @@
     [10, 15, 20, 25].forEach(v =>
       document.getElementById('rs' + v).classList.toggle('active', v === s.rs)
     );
-    document.getElementById('anwProv').value   = s.anwProv   ?? 175;
-    document.getElementById('anwAnteil').value = s.anwAnteil ?? 80;
+    document.getElementById('anwProv').value   = s.anwProv      ?? 175;
+    document.getElementById('anwAnteil').value = s.anwAnteil    ?? 80;
+    document.getElementById('gb').value             = s.grundgebuehr    ?? 500;
+    document.getElementById('gutachter').value       = s.gutachter       ?? '';
+    document.getElementById('gutachterFirma').value  = s.gutachterFirma  ?? '';
+    document.getElementById('gutachterStrasse').value= s.gutachterStrasse?? '';
+    document.getElementById('gutachterOrt').value    = s.gutachterOrt    ?? '';
     const aSplit = s.anwRcSplit ?? 50;
     [0, 50, 100].forEach(v =>
       document.getElementById('anwS' + v).classList.toggle('active', v === aSplit)
@@ -894,6 +1035,7 @@
 
     const rsAmt = um * s.rs / 100;
     const ekF   = Math.max(0, ek - bo);
+    const gb    = Math.max(0, s.grundgebuehr ?? 500);
 
     const anwProv    = Math.max(0, s.anwProv ?? 175);
     const anwAnteil  = Math.min(100, Math.max(0, s.anwAnteil ?? 80));
@@ -910,16 +1052,16 @@
 
     const svf_in1 = um,       svf_in2 = rcf * 250, svf_in3 = anwSV;
     const svf_in  = svf_in1 + svf_in2 + svf_in3;
-    const svf_out1 = rsAmt,   svf_out2 = ekF;
-    const svf_out  = svf_out1 + svf_out2;
+    const svf_out1 = rsAmt,   svf_out2 = ekF,       svf_out3 = gb;
+    const svf_out  = svf_out1 + svf_out2 + svf_out3;
     const svf_net  = svf_in - svf_out;
 
     const rch_in  = rch * rcw;
     const rch_out = rch * 150;
     const rch_net = rch_in - rch_out;
 
-    const rcf_in1 = rsAmt,    rcf_in2 = rcf * rcw, rcf_in3 = anwRC;
-    const rcf_in  = rcf_in1 + rcf_in2 + rcf_in3;
+    const rcf_in1 = rsAmt,    rcf_in2 = rcf * rcw, rcf_in3 = anwRC, rcf_in4 = gb;
+    const rcf_in  = rcf_in1 + rcf_in2 + rcf_in3 + rcf_in4;
     const rcf_out = rcf * 250;
     const rcf_net = rcf_in - rcf_out;
 
@@ -932,12 +1074,12 @@
     const rc_scale = Math.max(rch_in, rcf_in, 1);
 
     return {
-      ek, um, rsAmt, ekF, bo,
+      ek, um, rsAmt, ekF, bo, gb,
       anwTotal, anwRC, anwSV, anwCases,
       svh_in1, svh_in2, svh_in, svh_out, svh_net,
-      svf_in1, svf_in2, svf_in3, svf_in, svf_out1, svf_out2, svf_out, svf_net,
+      svf_in1, svf_in2, svf_in3, svf_in, svf_out1, svf_out2, svf_out3, svf_out, svf_net,
       rch_in, rch_out, rch_net,
-      rcf_in1, rcf_in2, rcf_in3, rcf_in, rcf_out, rcf_net,
+      rcf_in1, rcf_in2, rcf_in3, rcf_in4, rcf_in, rcf_out, rcf_net,
       sv_delta, rc_delta, sv_dpct, rc_dpct, breakeven,
       sv_scale, rc_scale,
     };
@@ -982,11 +1124,13 @@
     document.getElementById('b_svf_anw').style.width = bar(r.svf_in3, r.sv_scale);
     document.getElementById('b_svf3').style.width = bar(r.svf_out1, r.sv_scale);
     document.getElementById('b_svf4').style.width = bar(r.svf_out2, r.sv_scale);
+    document.getElementById('b_svf5').style.width = bar(r.svf_out3, r.sv_scale);
     document.getElementById('b_rch1').style.width = bar(r.rch_in, r.rc_scale);
     document.getElementById('b_rch2').style.width = bar(r.rch_out, r.rc_scale);
     document.getElementById('b_rcf1').style.width = bar(r.rcf_in1, r.rc_scale);
     document.getElementById('b_rcf2').style.width = bar(r.rcf_in2, r.rc_scale);
     document.getElementById('b_rcf_anw').style.width = bar(r.rcf_in3, r.rc_scale);
+    document.getElementById('b_rcf4').style.width = bar(r.rcf_in4, r.rc_scale);
     document.getElementById('b_rcf3').style.width = bar(r.rcf_out, r.rc_scale);
 
     // SV standard
@@ -1012,7 +1156,7 @@
 
     // SV franchise
     setEl('a_svf1', fmt(r.svf_in1)); setEl('a_svf2', fmt(r.svf_in2));
-    setEl('a_svf3', fmt(r.svf_out1)); setEl('a_svf4', fmt(r.svf_out2));
+    setEl('a_svf3', fmt(r.svf_out1)); setEl('a_svf4', fmt(r.svf_out2)); setEl('a_svf5', fmt(r.svf_out3));
     setEl('svf_in', fmt(r.svf_in)); setEl('svf_out', fmt(r.svf_out));
     const svfNetEl = document.getElementById('svf_net');
     svfNetEl.textContent = fmt(r.svf_net);
@@ -1022,7 +1166,7 @@
     svDeltaEl.className = 'net-delta ' + (r.sv_delta >= 0 ? 'pos' : 'neg');
 
     // RC franchise
-    setEl('a_rcf1', fmt(r.rcf_in1)); setEl('a_rcf2', fmt(r.rcf_in2)); setEl('a_rcf3', fmt(r.rcf_out));
+    setEl('a_rcf1', fmt(r.rcf_in1)); setEl('a_rcf2', fmt(r.rcf_in2)); setEl('a_rcf4', fmt(r.rcf_in4)); setEl('a_rcf3', fmt(r.rcf_out));
     setEl('rcf_in', fmt(r.rcf_in)); setEl('rcf_out', fmt(r.rcf_out));
     const rcfNetEl = document.getElementById('rcf_net');
     rcfNetEl.textContent = fmt(r.rcf_net);
@@ -1146,6 +1290,188 @@
       document.getElementById('rs' + v).classList.toggle('active', v === val)
     );
     calc();
+  }
+
+  // ── PDF Angebot ───────────────────────────────────────────────────────────
+  function generateAngebot() {
+    const s = { ...scenarios[active], ...readInputs() };
+    const r = computeScenario(s);
+    const heute = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+    const empfaenger  = s.gutachter        || '[Name des Sachverständigen]';
+    const firma       = s.gutachterFirma   || '';
+    const strasse     = s.gutachterStrasse || '';
+    const ort         = s.gutachterOrt     || '';
+    const gb = s.grundgebuehr ?? 500;
+
+    const fmtPdf = n => {
+      const abs = Math.abs(Math.round(n));
+      return (n < 0 ? '− ' : '') + abs.toLocaleString('de-DE') + ' €';
+    };
+    const delta = n => (n >= 0 ? '+ ' : '− ') + Math.abs(Math.round(n)).toLocaleString('de-DE') + ' €';
+
+    const html = `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Franchise-Angebot – ${empfaenger}</title>
+<style>
+  @page { margin: 2.5cm 2cm; size: A4; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1a1a2e; font-size: 11pt; line-height: 1.6; background: white; }
+
+  .doc-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 1.25rem; border-bottom: 3px solid #1e3a8a; margin-bottom: 2rem; }
+  .logo { font-size: 1.35rem; font-weight: 700; color: #1e3a8a; letter-spacing: -0.02em; }
+  .logo span { color: #f59e0b; }
+  .doc-meta { text-align: right; font-size: 0.82rem; color: #6b7280; line-height: 1.5; }
+
+  .to-block { margin-bottom: 1.75rem; }
+  .to-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9ca3af; margin-bottom: 0.2rem; }
+  .to-name { font-size: 1.1rem; font-weight: 600; color: #1a1a2e; }
+  .to-line { font-size: 0.9rem; color: #374151; margin-top: 0.1rem; }
+
+  h1 { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.2rem; }
+  .subtitle { font-size: 0.88rem; color: #6b7280; margin-bottom: 2rem; }
+  h2 { font-size: 0.92rem; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e5e7eb; }
+
+  .section { margin-bottom: 1.75rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; padding: 0.45rem 0.75rem; text-align: left; background: #f9fafb; border-bottom: 2px solid #e5e7eb; }
+  table th:last-child { text-align: right; }
+  table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #f3f4f6; }
+  table td:last-child { font-weight: 600; text-align: right; }
+  table tr.hl td { background: #eff6ff; }
+  table tr.total td { font-weight: 700; border-top: 2px solid #e5e7eb; border-bottom: none; font-size: 1rem; }
+  table tr.total td.pos { color: #059669; }
+  table tr.total td.neg { color: #dc2626; }
+  .income { color: #059669; }
+  .cost { color: #dc2626; }
+
+  .kpi-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+  .kpi { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 7px; padding: 0.75rem 1rem; }
+  .kpi.blue { background: #eff6ff; border-color: #bfdbfe; }
+  .kpi-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; margin-bottom: 0.2rem; }
+  .kpi-value { font-size: 1.2rem; font-weight: 700; }
+  .kpi.blue .kpi-value { color: #1d4ed8; }
+  .kpi-delta { font-size: 0.75rem; font-weight: 600; margin-top: 0.1rem; }
+  .pos { color: #059669; }
+  .neg { color: #dc2626; }
+
+  .agb-box { margin-top: 2rem; padding: 0.9rem 1.1rem; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 0.85rem; color: #374151; line-height: 1.6; }
+
+  .signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; }
+  .sig-line { border-bottom: 1.5px solid #9ca3af; padding-bottom: 2.5rem; margin-bottom: 0.4rem; }
+  .sig-label { font-size: 0.75rem; color: #6b7280; }
+
+  .print-btn { position: fixed; bottom: 1.5rem; right: 1.5rem; padding: 0.6rem 1.2rem; background: #1e3a8a; color: white; border: none; border-radius: 7px; font-size: 0.88rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+  @media print { .print-btn { display: none; } }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Als PDF speichern</button>
+
+<div class="doc-header">
+  <div class="logo">Repair<span>check</span></div>
+  <div class="doc-meta">
+    <div><strong>Franchise-Partnervertrag · Angebot</strong></div>
+    <div>${heute}</div>
+    <div style="color:#9ca3af">Vertraulich – nur für den Empfänger bestimmt</div>
+  </div>
+</div>
+
+<div class="to-block">
+  <div class="to-label">Angebot für</div>
+  <div class="to-name">${empfaenger}</div>
+  ${firma   ? `<div class="to-line">${firma}</div>`   : ''}
+  ${strasse ? `<div class="to-line">${strasse}</div>` : ''}
+  ${ort     ? `<div class="to-line">${ort}</div>`     : ''}
+</div>
+
+<h1>Franchise-Partnerschaft – Konditionen</h1>
+<div class="subtitle">Individuelle Vereinbarung · Szenario „${s.name}"</div>
+
+<div class="section">
+  <h2>Vereinbarte Konditionen</h2>
+  <table>
+    <thead><tr><th>Position</th><th>Konditionen</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><strong>Monatliche Grundgebühr</strong></td><td>${gb.toLocaleString('de-DE')}&thinsp;€&thinsp;/&thinsp;Monat</td></tr>
+      <tr class="hl"><td><strong>Revenue Share auf Eigenfälle</strong></td><td>${s.rs}&thinsp;%</td></tr>
+      <tr><td>Vergütung RC-Fälle</td><td>250&thinsp;€ je Fall</td></tr>
+      <tr><td>Backoffice-Übernahme durch Repaircheck</td><td>${s.bo}&thinsp;% der Betriebskosten</td></tr>
+      <tr><td>Kalkulierte RC-Fälle / Monat</td><td>${s.rcf} Fälle</td></tr>
+      <tr><td>Gutachtenwert (RC-Brutto) je Fall</td><td>${(s.rcw||450).toLocaleString('de-DE')}&thinsp;€</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Kalkulationsübersicht (Sachverständiger)</h2>
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Standard-Netto&thinsp;/&thinsp;Monat</div>
+      <div class="kpi-value">${fmtPdf(r.svh_net)}</div>
+      <div class="kpi-delta" style="color:#9ca3af">ohne Franchise</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">Franchise-Netto&thinsp;/&thinsp;Monat</div>
+      <div class="kpi-value">${fmtPdf(r.svf_net)}</div>
+      <div class="kpi-delta ${r.sv_delta >= 0 ? 'pos' : 'neg'}">${delta(r.sv_delta)}&thinsp;ggü. Standard</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">Jahres-Upside</div>
+      <div class="kpi-value ${r.sv_delta >= 0 ? 'pos' : 'neg'}">${fmtPdf(r.sv_delta * 12)}</div>
+      <div class="kpi-delta" style="color:#9ca3af">pro Jahr</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Einnahmen &amp; Kosten im Franchise-Modell</h2>
+  <table>
+    <thead><tr><th>Position</th><th>Betrag&thinsp;/&thinsp;Monat</th></tr></thead>
+    <tbody>
+      <tr><td class="income">+ Eigenfälle (${s.ef}&thinsp;×&thinsp;${s.au.toLocaleString('de-DE')}&thinsp;€)</td><td>${fmtPdf(r.svf_in1)}</td></tr>
+      <tr><td class="income">+ RC-Fälle (${s.rcf}&thinsp;×&thinsp;250&thinsp;€)</td><td>${fmtPdf(r.svf_in2)}</td></tr>
+      ${r.svf_in3 > 0 ? `<tr><td class="income">+ Anwaltsvermittlung</td><td>${fmtPdf(r.svf_in3)}</td></tr>` : ''}
+      <tr><td class="cost">− Revenue Share (${s.rs}% auf Eigenfälle)</td><td>${fmtPdf(r.svf_out1)}</td></tr>
+      <tr><td class="cost">− Betriebskosten (nach Backoffice-Einsparung)</td><td>${fmtPdf(r.svf_out2)}</td></tr>
+      <tr><td class="cost">− Grundgebühr</td><td>${fmtPdf(r.svf_out3)}</td></tr>
+      <tr class="total"><td>Netto&thinsp;/&thinsp;Monat</td><td class="${r.svf_net >= 0 ? 'pos' : 'neg'}">${fmtPdf(r.svf_net)}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="agb-box">
+  <strong>Es gelten unsere Allgemeinen Geschäftsbedingungen (AGB)</strong> sowie der
+  <strong>Sachverständige Poolvertrag</strong> in der jeweils gültigen Fassung.
+  Die vollständigen Vertragsdokumente werden mit der Vertragsunterzeichnung übergeben.
+  Repaircheck GmbH, Ettlingen.
+</div>
+
+<div class="signatures">
+  <div>
+    <div class="sig-line"></div>
+    <div class="sig-label">Ort, Datum &nbsp;·&nbsp; ${empfaenger}</div>
+  </div>
+  <div>
+    <div class="sig-line"></div>
+    <div class="sig-label">Ort, Datum &nbsp;·&nbsp; Repaircheck GmbH</div>
+  </div>
+</div>
+
+</body>
+</html>`;
+
+    const blob = new Blob([html], { type: 'text/html; charset=utf-8' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.target = '_blank';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
   renderTabs();
