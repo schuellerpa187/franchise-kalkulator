@@ -428,13 +428,17 @@
     color: #1a1a2e; font-size: 11pt; line-height: 1.6;
   }
   /* Angebot content */
-  .ah { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:1.1rem; border-bottom:3px solid #1e3a8a; margin-bottom:1.75rem; }
-  .ah img { width:320px; height:auto; }
-  .am { text-align:right; font-size:0.8rem; color:#6b7280; line-height:1.6; }
-  .at { margin-bottom:1.5rem; }
-  .at-lbl { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:#9ca3af; margin-bottom:0.2rem; }
-  .at-name { font-size:1.05rem; font-weight:600; }
-  .at-line { font-size:0.88rem; color:#374151; }
+  .ah-logo { margin-bottom:0.5rem; }
+  .ah-logo img { width:280px; height:auto; display:block; }
+  .ah-sender { font-size:0.78rem; color:#6b7280; line-height:1.7; margin-bottom:1.25rem; }
+  .ah-sender strong { color:#1a1a2e; font-size:0.85rem; }
+  .ah-hr { border:none; border-top:3px solid #1e3a8a; margin:0 0 1.25rem; }
+  .ah-meta { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.75rem; }
+  .ah-recipient {}
+  .at-lbl { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:#9ca3af; margin-bottom:0.3rem; }
+  .at-name { font-size:1.05rem; font-weight:600; color:#1a1a2e; }
+  .at-line { font-size:0.88rem; color:#374151; line-height:1.6; }
+  .ah-docinfo { text-align:right; font-size:0.82rem; color:#6b7280; line-height:1.8; white-space:nowrap; }
   .a-h1 { font-size:1.2rem; font-weight:700; margin-bottom:0.15rem; }
   .a-sub { font-size:0.85rem; color:#6b7280; margin-bottom:1.75rem; }
   .a-h2 { font-size:0.8rem; font-weight:700; color:#1e3a8a; text-transform:uppercase; letter-spacing:0.05em; margin:1.5rem 0 0.65rem; padding-bottom:0.3rem; border-bottom:1px solid #e5e7eb; }
@@ -1397,21 +1401,21 @@
     const rcNet = c.rcf_in - c.rcf_out;
 
     document.getElementById('ang-body').innerHTML = `
-      <div class="ah">
-        <img src="${LOGO_SRC}" alt="Repaircheck">
-        <div class="am">
-          <strong>Emaschow Tech GmbH</strong><br>
-          Schillerstr. 3 · 76337 Waldbronn<br>
-          support@repaircheck.de · +49 7243 3549140<br>
-          HRB 751963 · Amtsgericht Mannheim<br><br>
+      <div class="ah-logo"><img src="${LOGO_SRC}" alt="Repaircheck"></div>
+      <div class="ah-sender">
+        <strong>Emaschow Tech GmbH</strong> · Schillerstr. 3 · 76337 Waldbronn<br>
+        support@repaircheck.de · +49 7243 3549140 · HRB 751963 · Amtsgericht Mannheim
+      </div>
+      <hr class="ah-hr">
+      <div class="ah-meta">
+        <div class="ah-recipient">
+          <div class="at-lbl">Angebot für</div>
+          ${adresszeilen.map((z, i) => `<div class="${i === 0 ? 'at-name' : 'at-line'}">${z}</div>`).join('')}
+        </div>
+        <div class="ah-docinfo">
           Angebot Nr.: <strong>${angebotNr}</strong><br>
           Datum: ${today}
         </div>
-      </div>
-
-      <div class="at">
-        <div class="at-lbl">Angebot für</div>
-        ${adresszeilen.map((z, i) => `<div class="${i===0&&firma ? 'at-name' : i===(firma?1:0) ? 'at-name' : 'at-line'}">${z}</div>`).join('')}
       </div>
 
       <div class="a-h1">Franchise-Partnervertrag – Konditionen</div>
