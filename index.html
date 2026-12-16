@@ -461,6 +461,9 @@
   .a-sig-line { border-bottom:1.5px solid #9ca3af; padding-bottom:2rem; margin-bottom:0.35rem; }
   .a-sig-lbl { font-size:0.72rem; color:#6b7280; }
   .a-foot { margin-top:2rem; padding-top:0.75rem; border-top:1px solid #e5e7eb; font-size:0.68rem; color:#9ca3af; text-align:center; line-height:1.6; }
+  .a-pagebreak { page-break-before:always; break-before:page; border-top:2px dashed #e5e7eb; margin-top:2.5rem; padding-top:2.5rem; }
+  .a-disclaimer { background:#fef3c7; border:2px solid #f59e0b; border-radius:8px; padding:1rem 1.25rem; margin-bottom:1.5rem; font-size:0.82rem; color:#78350f; line-height:1.7; }
+  .a-disclaimer strong { display:block; font-size:0.88rem; margin-bottom:0.4rem; color:#92400e; }
 
   @media print {
     body > *:not(#ang-overlay) { display: none !important; }
@@ -1421,58 +1424,26 @@
       </div>
 
       <div class="a-h1">Franchise-Partnervertrag – Konditionen</div>
-      <div class="a-sub">Individuell kalkuliertes Angebot auf Basis Ihrer Parameter</div>
+      <div class="a-sub">Individuelles Partnerangebot</div>
 
-      <div class="a-h2">Modellparameter</div>
+      <div class="a-h2">Vereinbarte Konditionen</div>
       <table class="a-tbl">
         <thead><tr><th>Parameter</th><th>Wert</th></tr></thead>
         <tbody>
-          <tr><td>Einsätze / Monat</td><td>${s.ef}</td></tr>
-          <tr><td>Ø Auftragswert (Netto)</td><td>${fmt(s.au)}</td></tr>
-          <tr><td>Ø Eigenkosten / Auftrag</td><td>${s.ek_mode === 'fixed' ? fmt(s.ek) : s.ek + '%'}</td></tr>
-          <tr><td>Bonusschwelle</td><td>${s.bo} Einsätze/Monat</td></tr>
-          <tr><td>RC-Honorar (Standard)</td><td>${s.rch}%</td></tr>
           <tr><td>RC-Honorar (Franchise)</td><td>${s.rcf}%</td></tr>
-          <tr><td>Rechnungssplit SV/RC (Anwalt)</td><td>${s.anwProv > 0 ? s.anwAnteil + '% / ' + (100-s.anwAnteil) + '%' : '—'}</td></tr>
-          <tr class="hl"><td><strong>Grundgebühr / Monat</strong></td><td><strong>${fmt(s.grundgebuehr ?? 500)}</strong></td></tr>
+          <tr class="hl"><td><strong>Grundgebühr / Monat (ab Monat 3)</strong></td><td><strong>${fmt(s.grundgebuehr ?? 500)}</strong></td></tr>
+          <tr><td>Startphase (Monate 1–2)</td><td>Gebührenfrei</td></tr>
+          ${s.anwProv > 0 ? `<tr><td>Rechnungssplit SV/RC (Anwaltsvermittlung)</td><td>${s.anwAnteil}% / ${100-s.anwAnteil}%</td></tr>` : ''}
         </tbody>
       </table>
-
-      <div class="a-h2">Einnahmen & Kosten – Sachverständiger (Franchise)</div>
-      <table class="a-tbl">
-        <thead><tr><th>Position</th><th>Betrag/Monat</th></tr></thead>
-        <tbody>
-          <tr><td>Honorareinnahmen (eigene Fälle)</td><td class="ain">${fmt(c.svf_in1)}</td></tr>
-          ${c.svf_in3 ? `<tr><td>Anwalts-Provision (SV-Anteil)</td><td class="ain">${fmt(c.svf_in3)}</td></tr>` : ''}
-          ${c.svf_in2 ? `<tr><td>Einnahmen RC-Fälle</td><td class="ain">${fmt(c.svf_in2)}</td></tr>` : ''}
-          <tr><td>RC-Franchise-Honorar (${s.rcf}%)</td><td class="aco">−${fmt(c.svf_out1)}</td></tr>
-          <tr><td>Eigenkosten (Betrieb, Admin etc.)</td><td class="aco">−${fmt(c.svf_out2)}</td></tr>
-          <tr class="hl"><td>Grundgebühr (monatlich)</td><td class="aco">−${fmt(c.svf_out3)}</td></tr>
-          <tr class="tot"><td><strong>Nettoverdienst SV / Monat</strong></td><td class="${svNet >= 0 ? 'apo' : 'ane'}">${fmt(svNet)}</td></tr>
-        </tbody>
-      </table>
-
-      <div class="a-h2">Leistungsübersicht</div>
-      <div class="a-kpis">
-        <div class="a-kpi bl">
-          <div class="a-kpi-lbl">Netto SV / Monat</div>
-          <div class="a-kpi-val">${fmt(svNet)}</div>
-        </div>
-        <div class="a-kpi bl">
-          <div class="a-kpi-lbl">Netto SV / Jahr</div>
-          <div class="a-kpi-val">${fmt(svNet * 12)}</div>
-        </div>
-        <div class="a-kpi">
-          <div class="a-kpi-lbl">Grundgebühr / Jahr</div>
-          <div class="a-kpi-val">${fmt((s.grundgebuehr ?? 500) * 12)}</div>
-        </div>
-      </div>
 
       <div class="a-agb">
-        <strong>Rechtliche Hinweise:</strong> Es gelten unsere Allgemeinen Geschäftsbedingungen (AGB) sowie der
-        <em>Sachverständigen Poolvertrag</em> in der jeweils aktuellen Fassung. Die vorstehenden Konditionen sind
-        verbindlich vorbehaltlich der Unterzeichnung des Franchise-Partnervertrags. Änderungen und Irrtümer vorbehalten.
+        <strong>Hinweis:</strong> Die oben genannten Konditionen (Revenue-Share-Quote und Grundgebühr) treten
+        verbindlich erst mit Unterzeichnung des Franchise-Partnervertrags in Kraft. Alle weiteren Bedingungen
+        richten sich nach unseren Allgemeinen Geschäftsbedingungen (AGB) sowie dem <em>Sachverständigen
+        Poolvertrag</em> in der jeweils aktuellen Fassung. Änderungen und Irrtümer vorbehalten.
         Dieses Angebot ist 30 Tage ab Ausstellungsdatum gültig.
+        Eine unverbindliche Beispielkalkulation möglicher Einnahmen und Kosten finden Sie in Anhang A.
       </div>
 
       <div class="a-sigs">
@@ -1490,6 +1461,57 @@
       <div class="a-foot">
         Emaschow Tech GmbH · Schillerstr. 3 · 76337 Waldbronn · Geschäftsführer: Michael Emaschow<br>
         Amtsgericht Mannheim · HRB 751963 · USt-IdNr. DE370463655
+      </div>
+
+      <!-- ══════════════ ANHANG A ══════════════ -->
+      <div class="a-pagebreak">
+        <div class="a-h2">Anhang A – Beispielkalkulation</div>
+
+        <div class="a-disclaimer">
+          <strong>⚠ Unverbindliche Beispielkalkulation – keine Zusicherung</strong>
+          Die nachfolgenden Zahlen basieren ausschließlich auf den vom Sachverständigen angegebenen Parametern
+          (eigene Fallzahlen, Auftragswert, Betriebskosten) und stellen eine rein rechnerische Illustration dar.
+          Die Emaschow Tech GmbH sichert weder ein bestimmtes RC-Fallvolumen noch bestimmte Einnahmen oder
+          Ergebnisse zu. Tatsächliche Ergebnisse können von dieser Beispielrechnung erheblich abweichen und
+          hängen von Faktoren ab, auf die Repaircheck keinen Einfluss hat (Marktlage, Auslastung, regionale
+          Nachfrage u.&nbsp;a.). Diese Kalkulation begründet keinerlei Rechtsansprüche.
+        </div>
+
+        <div class="a-h2">Einnahmen & Kosten – Sachverständiger (Franchise-Modell)</div>
+        <table class="a-tbl">
+          <thead><tr><th>Position</th><th>Beispielwert / Monat</th></tr></thead>
+          <tbody>
+            <tr><td>Honorareinnahmen (eigene Fälle, ${s.ef} × ${fmt(s.au)})</td><td class="ain">${fmt(c.svf_in1)}</td></tr>
+            ${c.svf_in3 ? `<tr><td>Anwalts-Provision (SV-Anteil)</td><td class="ain">${fmt(c.svf_in3)}</td></tr>` : ''}
+            ${c.svf_in2 ? `<tr><td>Einnahmen RC-Fälle</td><td class="ain">${fmt(c.svf_in2)}</td></tr>` : ''}
+            <tr><td>RC-Franchise-Honorar (${s.rcf}%)</td><td class="aco">−${fmt(c.svf_out1)}</td></tr>
+            <tr><td>Eigenkosten (Betrieb, Admin etc.)</td><td class="aco">−${fmt(c.svf_out2)}</td></tr>
+            <tr class="hl"><td>Grundgebühr (ab Monat 3)</td><td class="aco">−${fmt(c.svf_out3)}</td></tr>
+            <tr class="tot"><td><strong>Nettoverdienst SV / Monat (Beispiel)</strong></td><td class="${svNet >= 0 ? 'apo' : 'ane'}">${fmt(svNet)}</td></tr>
+          </tbody>
+        </table>
+
+        <div class="a-h2">Kennzahlen (Beispiel)</div>
+        <div class="a-kpis">
+          <div class="a-kpi bl">
+            <div class="a-kpi-lbl">Netto SV / Monat</div>
+            <div class="a-kpi-val">${fmt(svNet)}</div>
+          </div>
+          <div class="a-kpi bl">
+            <div class="a-kpi-lbl">Netto SV / Jahr</div>
+            <div class="a-kpi-val">${fmt(svNet * 12)}</div>
+          </div>
+          <div class="a-kpi">
+            <div class="a-kpi-lbl">Grundgebühr / Jahr</div>
+            <div class="a-kpi-val">${fmt((s.grundgebuehr ?? 500) * 12)}</div>
+          </div>
+        </div>
+
+        <div class="a-agb" style="margin-top:1.25rem">
+          Dieser Anhang ist Bestandteil des Angebots Nr. ${angebotNr}, dient jedoch ausschließlich der
+          Veranschaulichung und begründet keine vertraglichen Verpflichtungen. Maßgeblich sind allein die
+          auf Seite 1 genannten Konditionen sowie der unterzeichnete Franchise-Partnervertrag.
+        </div>
       </div>
     `;
 
