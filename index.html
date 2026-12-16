@@ -465,12 +465,21 @@
   .a-disclaimer { background:#fef3c7; border:2px solid #f59e0b; border-radius:8px; padding:1rem 1.25rem; margin-bottom:1.5rem; font-size:0.82rem; color:#78350f; line-height:1.7; }
   .a-disclaimer strong { display:block; font-size:0.88rem; margin-bottom:0.4rem; color:#92400e; }
 
+  @page { size: A4; margin: 1.2cm 1.6cm; }
   @media print {
+    html, body { background: #fff !important; padding: 0 !important; min-height: 0 !important; }
     body > *:not(#ang-overlay) { display: none !important; }
     #ang-overlay { display: block !important; position: static; padding: 0; background: none; overflow: visible; }
     #ang-toolbar { display: none !important; }
-    #ang-wrap { box-shadow: none; border-radius: 0; }
-    #ang-body { padding: 1.5cm 2cm; }
+    #ang-wrap { box-shadow: none; border-radius: 0; max-width: none; overflow: visible; }
+    #ang-body { padding: 0; font-size: 10pt; }
+    .ah { padding-bottom: 1rem; margin-bottom: 1.25rem; }
+    .a-sub { margin-bottom: 1.1rem; }
+    .a-agb { margin-top: 1.25rem; }
+    .a-sigs { margin-top: 1.75rem; padding-top: 1rem; }
+    .a-foot { margin-top: 1.25rem; }
+    .a-pagebreak { border-top: none; margin-top: 0; padding-top: 0; }
+    .a-sigs, .a-foot, .a-tbl tr, .a-kpis, .a-disclaimer, .a-agb { break-inside: avoid; }
     header, .summary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
