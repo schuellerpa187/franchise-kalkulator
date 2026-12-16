@@ -1401,6 +1401,9 @@
     const adresszeilen = [firma, name, strasse, ort].filter(Boolean);
 
     const svNet = c.svf_in - c.svf_out;
+    const freiMonate = 2;
+    const gbJahr1 = c.svf_out3 * (12 - freiMonate);
+    const svNetJahr1 = svNet * 12 + c.svf_out3 * freiMonate;
     const rcNet = c.rcf_in - c.rcf_out;
 
     document.getElementById('ang-body').innerHTML = `
@@ -1432,7 +1435,7 @@
         <tbody>
           <tr><td>RC-Honorar (Franchise)</td><td>${s.rcf}%</td></tr>
           <tr class="hl"><td><strong>Grundgebühr / Monat (ab Monat 3)</strong></td><td><strong>${fmt(s.grundgebuehr ?? 500)}</strong></td></tr>
-          <tr><td>Startphase (Monate 1–2)</td><td>Gebührenfrei</td></tr>
+          <tr><td>Startphase (Monate 1–${freiMonate})</td><td>Gebührenfrei</td></tr>
           ${s.anwProv > 0 ? `<tr><td>Rechnungssplit SV/RC (Anwaltsvermittlung)</td><td>${s.anwAnteil}% / ${100-s.anwAnteil}%</td></tr>` : ''}
         </tbody>
       </table>
@@ -1487,23 +1490,23 @@
             <tr><td>RC-Franchise-Honorar (${s.rcf}%)</td><td class="aco">−${fmt(c.svf_out1)}</td></tr>
             <tr><td>Eigenkosten (Betrieb, Admin etc.)</td><td class="aco">−${fmt(c.svf_out2)}</td></tr>
             <tr class="hl"><td>Grundgebühr (ab Monat 3)</td><td class="aco">−${fmt(c.svf_out3)}</td></tr>
-            <tr class="tot"><td><strong>Nettoverdienst SV / Monat (Beispiel)</strong></td><td class="${svNet >= 0 ? 'apo' : 'ane'}">${fmt(svNet)}</td></tr>
+            <tr class="tot"><td><strong>Nettoverdienst SV / Monat ab Monat ${freiMonate + 1} (Beispiel)</strong></td><td class="${svNet >= 0 ? 'apo' : 'ane'}">${fmt(svNet)}</td></tr>
           </tbody>
         </table>
 
         <div class="a-h2">Kennzahlen (Beispiel)</div>
         <div class="a-kpis">
           <div class="a-kpi bl">
-            <div class="a-kpi-lbl">Netto SV / Monat</div>
+            <div class="a-kpi-lbl">Netto SV / Monat ab Monat ${freiMonate + 1}</div>
             <div class="a-kpi-val">${fmt(svNet)}</div>
           </div>
           <div class="a-kpi bl">
-            <div class="a-kpi-lbl">Netto SV / Jahr</div>
-            <div class="a-kpi-val">${fmt(svNet * 12)}</div>
+            <div class="a-kpi-lbl">Netto SV im 1. Jahr</div>
+            <div class="a-kpi-val">${fmt(svNetJahr1)}</div>
           </div>
           <div class="a-kpi">
-            <div class="a-kpi-lbl">Grundgebühr / Jahr</div>
-            <div class="a-kpi-val">${fmt((s.grundgebuehr ?? 500) * 12)}</div>
+            <div class="a-kpi-lbl">Grundgebühr im 1. Jahr</div>
+            <div class="a-kpi-val">${fmt(gbJahr1)}</div>
           </div>
         </div>
 
