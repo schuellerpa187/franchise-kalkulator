@@ -456,6 +456,9 @@
   .a-kpi-val { font-size:1.1rem; font-weight:700; }
   .a-kpi.bl .a-kpi-val { color:#1d4ed8; }
   .a-kpi-dlt { font-size:0.72rem; font-weight:600; margin-top:0.1rem; }
+  .a-list { margin:0; padding-left:1.15rem; font-size:0.86rem; color:#374151; line-height:1.55; }
+  .a-list li { margin-bottom:0.2rem; }
+  .a-note { margin-top:0.45rem; font-size:0.76rem; color:#6b7280; }
   .a-agb { margin-top:1.75rem; padding:0.85rem 1rem; background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px; font-size:0.82rem; color:#374151; line-height:1.6; }
   .a-sigs { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; margin-top:2.25rem; padding-top:1.25rem; border-top:1px solid #e5e7eb; }
   .a-sig-line { border-bottom:1.5px solid #9ca3af; padding-bottom:2rem; margin-bottom:0.35rem; }
@@ -465,19 +468,32 @@
   .a-disclaimer { background:#fef3c7; border:2px solid #f59e0b; border-radius:8px; padding:1rem 1.25rem; margin-bottom:1.5rem; font-size:0.82rem; color:#78350f; line-height:1.7; }
   .a-disclaimer strong { display:block; font-size:0.88rem; margin-bottom:0.4rem; color:#92400e; }
 
-  @page { size: A4; margin: 1.2cm 1.6cm; }
+  @page { size: A4; margin: 1cm 1.6cm; }
   @media print {
     html, body { background: #fff !important; padding: 0 !important; min-height: 0 !important; }
+    html { font-size: 15px; }
     body > *:not(#ang-overlay) { display: none !important; }
     #ang-overlay { display: block !important; position: static; padding: 0; background: none; overflow: visible; }
     #ang-toolbar { display: none !important; }
     #ang-wrap { box-shadow: none; border-radius: 0; max-width: none; overflow: visible; }
     #ang-body { padding: 0; font-size: 10pt; }
-    .ah { padding-bottom: 1rem; margin-bottom: 1.25rem; }
-    .a-sub { margin-bottom: 1.1rem; }
-    .a-agb { margin-top: 1.25rem; }
-    .a-sigs { margin-top: 1.75rem; padding-top: 1rem; }
-    .a-foot { margin-top: 1.25rem; }
+    .ah { padding-bottom: 0.75rem; margin-bottom: 0.9rem; row-gap: 0.6rem; }
+    .ah-logo img { width: 210px; }
+    .ah-sender { line-height: 1.45; }
+    .ah-docinfo { margin-top: 0.4rem; }
+    .a-sub { display: none; }
+    .a-tbl td:last-child { white-space: nowrap; }
+    .a-sig-line { padding-bottom: 1.6rem; }
+    .a-sigs > div > div[style] { margin-top: 0.2rem !important; }
+    .a-note { margin-top: 0.3rem; }
+    .a-h2 { margin: 0.8rem 0 0.4rem; }
+    .a-tbl td { padding: 0.28rem 0.6rem; }
+    .a-tbl th { padding: 0.3rem 0.6rem; }
+    .a-list { line-height: 1.45; }
+    .a-list li { margin-bottom: 0.1rem; }
+    .a-agb { margin-top: 0.9rem; padding: 0.6rem 0.85rem; line-height: 1.5; }
+    .a-sigs { margin-top: 1.1rem; padding-top: 0.6rem; }
+    .a-foot { margin-top: 0.6rem; padding-top: 0.5rem; }
     .a-pagebreak { border-top: none; margin-top: 0; padding-top: 0; }
     .a-sigs, .a-foot, .a-tbl tr, .a-kpis, .a-disclaimer, .a-agb { break-inside: avoid; }
     header, .summary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1409,7 +1425,12 @@
 
     const adresszeilen = [firma, name, strasse, ort].filter(Boolean);
 
-    const svNet = c.svf_in - c.svf_out;
+    // SV erhält je an einen Rechtsdienstleister vermitteltem Fall eine feste Provision
+    // (ersetzt im Angebot den internen Rechnungssplit der Kanzlei-Provision).
+    const vermProv = 35;
+    const vermEinnahmen = c.anwCases * vermProv;
+    const svIn = c.svf_in1 + c.svf_in2 + vermEinnahmen;
+    const svNet = svIn - c.svf_out;
     const freiMonate = 2;
     const gbJahr1 = c.svf_out3 * (12 - freiMonate);
     const svNetJahr1 = svNet * 12 + c.svf_out3 * freiMonate;
@@ -1426,8 +1447,7 @@
           <strong>Emaschow Tech GmbH</strong><br>
           Schillerstr. 3<br>
           76337 Waldbronn<br>
-          support@repaircheck.de<br>
-          +49 7243 3549140
+          support@repaircheck.de · +49 7243 3549140
           <div class="ah-docinfo">
             Angebot Nr.: <strong>${angebotNr}</strong><br>
             Datum: ${today}
@@ -1438,24 +1458,40 @@
       <div class="a-h1">Angebot Franchise-Partnerschaft – Konditionen</div>
       <div class="a-sub">Individuelles Partnerangebot</div>
 
-      <div class="a-h2">Vereinbarte Konditionen</div>
+      <div class="a-h2">Was Sie buchen</div>
+      <ul class="a-list">
+        <li><strong>IT-Infrastruktur:</strong> Nutzung des Repaircheck-Systems für Auftragsannahme, Abwicklung und Abrechnung Ihrer Fälle</li>
+        <li><strong>Präferierte Beauftragung</strong> bei Fällen, die über Repaircheck eingehen</li>
+        <li><strong>Präferierter Partner</strong> auf der Repaircheck-Plattform</li>
+      </ul>
+      <div class="a-note">Gegenstand des Angebots sind Infrastruktur und Partnerstatus. Eine bestimmte Anzahl an Fällen wird nicht zugesagt.</div>
+
+      <div class="a-h2">Konditionen</div>
       <table class="a-tbl">
-        <thead><tr><th>Parameter</th><th>Wert</th></tr></thead>
+        <thead><tr><th>Position</th><th>Wert (netto)</th></tr></thead>
         <tbody>
-          <tr><td>RC-Honorar (Franchise)</td><td>${s.rcf}%</td></tr>
-          <tr class="hl"><td><strong>Grundgebühr / Monat (ab Monat 3)</strong></td><td><strong>${fmt(s.grundgebuehr ?? 500)}</strong></td></tr>
-          <tr><td>Startphase (Monate 1–${freiMonate})</td><td>Gebührenfrei</td></tr>
-          ${s.anwProv > 0 ? `<tr><td>Rechnungssplit SV/RC (Anwaltsvermittlung)</td><td>${s.anwAnteil}% / ${100-s.anwAnteil}%</td></tr>` : ''}
+          <tr><td>Revenue Share auf Eigenfälle</td><td>${s.rs} %</td></tr>
+          <tr><td>Startphase (Monate 1–${freiMonate})</td><td>kostenlos</td></tr>
+          <tr class="hl"><td><strong>Grundgebühr ab Monat ${freiMonate + 1}</strong></td><td><strong>${fmt(s.grundgebuehr ?? 500)} / Monat</strong></td></tr>
+          <tr><td>Ihre Vermittlungsprovision je Fall an Rechtsdienstleister</td><td>${fmt(vermProv)} / Fall</td></tr>
+          <tr><td>Abrechnung</td><td>monatlich, bis zum 10. des Monats</td></tr>
+          <tr><td>Laufzeit</td><td>monatlich kündbar</td></tr>
         </tbody>
       </table>
+      <div class="a-note">Alle Beträge verstehen sich netto zzgl. der gesetzlichen Mehrwertsteuer.</div>
+
+      <div class="a-h2">Auftritt &amp; Fallabwicklung</div>
+      <ul class="a-list">
+        <li>Als Franchise-Partner treten Sie gegenüber Kunden ausschließlich unter der Marke Repaircheck auf.</li>
+        <li>Alle Fälle werden über die Repaircheck-Systeme abgewickelt.</li>
+        <li>Repaircheck ist berechtigt, die Offenlegung Ihrer abgewickelten Fälle zu verlangen.</li>
+      </ul>
 
       <div class="a-agb">
-        <strong>Hinweis:</strong> Die oben genannten Konditionen (Revenue-Share-Quote und Grundgebühr) werden
-        mit Unterzeichnung dieses Angebots durch beide Seiten verbindlich. Alle weiteren Bedingungen
-        richten sich nach unseren Allgemeinen Geschäftsbedingungen (AGB) sowie dem <em>Sachverständigen
-        Poolvertrag</em> in der jeweils aktuellen Fassung. Änderungen und Irrtümer vorbehalten.
-        Dieses Angebot ist 30 Tage ab Ausstellungsdatum gültig.
-        Eine unverbindliche Beispielkalkulation möglicher Einnahmen und Kosten finden Sie in Anhang A.
+        <strong>Hinweis:</strong> Die oben genannten Konditionen werden mit Unterzeichnung dieses Angebots
+        durch beide Seiten verbindlich. Alle weiteren Bedingungen richten sich nach unseren AGB sowie dem
+        <em>Sachverständigen Poolvertrag</em> in der jeweils aktuellen Fassung. Dieses Angebot ist 30 Tage
+        ab Ausstellungsdatum gültig. Beispielkalkulation (unverbindlich): Anhang A.
       </div>
 
       <div class="a-sigs">
@@ -1487,13 +1523,13 @@
 
         <div class="a-h2">Einnahmen & Kosten – Sachverständiger (Franchise-Modell)</div>
         <table class="a-tbl">
-          <thead><tr><th>Position</th><th>Beispielwert / Monat</th></tr></thead>
+          <thead><tr><th>Position</th><th>Beispielwert / Monat (netto)</th></tr></thead>
           <tbody>
             <tr><td>Honorareinnahmen (eigene Fälle, ${s.ef} × ${fmt(s.au)})</td><td class="ain">${fmt(c.svf_in1)}</td></tr>
-            ${c.svf_in3 ? `<tr><td>Anwalts-Provision (SV-Anteil)</td><td class="ain">${fmt(c.svf_in3)}</td></tr>` : ''}
-            ${c.svf_in2 ? `<tr><td>Einnahmen RC-Fälle</td><td class="ain">${fmt(c.svf_in2)}</td></tr>` : ''}
-            <tr><td>RC-Franchise-Honorar (${s.rcf}%)</td><td class="aco">−${fmt(c.svf_out1)}</td></tr>
-            <tr><td>Eigenkosten (Betrieb, Admin etc.)</td><td class="aco">−${fmt(c.svf_out2)}</td></tr>
+            ${c.svf_in2 ? `<tr><td>Einnahmen RC-Fälle (${s.rcf} × ${fmt(250)})</td><td class="ain">${fmt(c.svf_in2)}</td></tr>` : ''}
+            ${vermEinnahmen ? `<tr><td>Vermittlungsprovision Rechtsdienstleister (${c.anwCases.toLocaleString('de-DE', {maximumFractionDigits:1})} Fälle × ${fmt(vermProv)})</td><td class="ain">${fmt(vermEinnahmen)}</td></tr>` : ''}
+            <tr><td>Revenue Share Repaircheck (${s.rs} % auf Eigenfälle)</td><td class="aco">−${fmt(c.svf_out1)}</td></tr>
+            ${c.svf_out2 ? `<tr><td>Eigenkosten (Betrieb, Admin etc.)</td><td class="aco">−${fmt(c.svf_out2)}</td></tr>` : ''}
             <tr class="hl"><td>Grundgebühr (ab Monat 3)</td><td class="aco">−${fmt(c.svf_out3)}</td></tr>
             <tr class="tot"><td><strong>Nettoverdienst SV / Monat ab Monat ${freiMonate + 1} (Beispiel)</strong></td><td class="${svNet >= 0 ? 'apo' : 'ane'}">${fmt(svNet)}</td></tr>
           </tbody>
